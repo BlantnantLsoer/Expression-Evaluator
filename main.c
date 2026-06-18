@@ -50,21 +50,8 @@ double number_stack_pop(NumbersStack *stack) {
   return number;
 }
 
-void parseWhiteSpace(char *str) {
-  if (isspace(*str)) {
-    str++;
-  }
-}
-
 char peekOperatorStack(OperatorsStack *stack) {
   return stack->data[stack->size - 1];
-}
-void parseNumbers(char *str, char *end, NumbersStack *stack) {
-  if (isdigit(*str)) {
-    double number = (double)strtol(str, &end, 10);
-    number_stack_push(stack, number);
-    str = end;
-  }
 }
 
 int determinePrecedence(char operator) {
@@ -139,14 +126,17 @@ double evaluate(char *input, size_t size) {
   OperatorsStack *operatorStack = createOperatorsStack(STACK_SIZE);
   char *str = input;
   char *end;
+  // Parse white space
   while (*str) {
     if (isspace(*str)) {
       str++;
+      // Parse Numbers
     } else if (isdigit(*str)) {
       double number = (double)strtol(str, &end, 10);
       number_stack_push(numberStack, number);
       str = end;
     } else {
+      // Parse Operators
       char operator = *str;
       // printf("operator: %c\n", operator);
       if (operatorStack->size > 0) {
@@ -192,7 +182,7 @@ int main(int argc, char **argv) {
       exit(EXIT_FAILURE);
     }
     double answer = evaluate(input, sizeof(input));
-    printf("%.15g\n\n", answer);
+    printf("= %.15g\n\n", answer);
   }
   return 0;
 }
