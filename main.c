@@ -169,11 +169,19 @@ double evaluate(char *input, size_t size) {
 
 int main(int argc, char **argv) {
   char input[BUFFER_SIZE];
+  bool check = 0;
+  printf("(ctrl + c to exit) \n\n");
+  
   while (true) {
+	check = 0;
     printf("Please enter an expression (+, -, x, /) for me to evaluate: \n");
+	
+	
     if (fgets(input, BUFFER_SIZE, stdin) == NULL) {
       exit(EXIT_FAILURE);
     }
+	
+	
     if (strchr(input, '\n') == NULL) {
       fprintf(stderr,
               "Input was too long. Please keep your expression within %d "
@@ -181,8 +189,24 @@ int main(int argc, char **argv) {
               BUFFER_SIZE);
       exit(EXIT_FAILURE);
     }
-    double answer = evaluate(input, sizeof(input));
-    printf("= %.15g\n\n", answer);
+	
+	// checker for alphabets characters
+	// TODO: add a checker for other non-desirable characters (e.g. @, :, ;, etc.)
+	
+	// bruh my original logic was wack af like what was i even thinking
+	for (int i = 0; i < strlen(input); i++) {
+		if (isalpha(input[i]) != 0) { printf("***There is a letter in this expression. Please remove it.***\n\n"); check = 1; break; }
+	}
+	
+	
+	if (check == 0) {
+		double answer = evaluate(input, sizeof(input));
+		printf("= %.15g\n\n", answer);
+	}
+	
+	
+	
+    
   }
   return 0;
 }
